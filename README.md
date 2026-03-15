@@ -46,13 +46,6 @@ Data is read from **stdin** and written to **stdout**.
 diff input.bin output.bin   # should produce no output
 ```
 
-## Limitations
-
-- The compressed format stores counts as a raw byte, so the maximum run length is **255**. Longer runs are automatically split.
-- The format is **not self-describing** — there is no header or magic number. You must know whether a file is compressed or not before calling the tool.
-- Works best on data with long runs of repeated bytes (e.g. simple bitmaps, sparse binary data). For already-varied data, output may be *larger* than input (every byte becomes two bytes in the worst case).
-- Only single-byte characters are handled; there is no Unicode or multi-byte awareness.
-
 ## File Structure
 
 ```
